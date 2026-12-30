@@ -52,21 +52,25 @@
     return null;
   }
 
-  /** Get from the results or mode screen to the first question. */
+  /**
+   * Get to the first question. The screens before it (results, mode choice,
+   * instructions) differ per test, so click whichever one shows up next.
+   */
   async function openFirstQuestion() {
-    const onQuestion = () => $(CONFIG.QUESTION_SELECTOR) && $(CONFIG.ANSWER_INPUT_SELECTOR);
-    if (onQuestion()) return true;
-
-    const start = $(CONFIG.START_BTN_SELECTOR) || buttonByText(CONFIG.START_BTN_TEXTS);
-    if (start) start.click();
-
-    const next = await waitFor(() => (onQuestion() ? 'question' : $(CONFIG.MODE_CARD_SELECTOR) && 'mode'));
-    if (next === 'mode') {
+    const clicked = new Set();
+    const nextStep = () => {
+      if ($(CONFIG.QUESTION_SELECTOR) && $(CONFIG.ANSWER_INPUT_SELECTOR)) return 'question';
       const card = $$(CONFIG.MODE_CARD_SELECTOR).find((el) => el.innerText?.includes(CONFIG.MODE_TEXT));
-      if (!card) return false;
-      card.click();
+      const button = card || $(CONFIG.START_BTN_SELECTOR) || buttonByText(CONFIG.START_BTN_TEXTS);
+      return button && !clicked.has(button) ? button : null;
+    };
+    let step = await waitFor(nextStep);
+    while (step && step !== 'question') {
+      clicked.add(step);
+      step.click();
+      step = await waitFor(nextStep);
     }
-    return Boolean(await waitFor(onQuestion));
+    return step === 'question';
   }
 
   /** @returns {{index: number, text: string}[]} the answers on screen */

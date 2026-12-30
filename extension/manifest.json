@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Udemy Exam Exporter",
+  "version": "0.1.0",
+  "description": "Save the questions, answers and explanations of your Udemy practice tests as JSON or HTML for offline study.",
+
+  "content_scripts": [
+    {
+      "matches": ["https://*.udemy.com/course/*"],
+      "js": ["core.js", "content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

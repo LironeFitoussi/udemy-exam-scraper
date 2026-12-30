@@ -1,0 +1,28 @@
+#udemy-exam-exporter {
+  position: fixed;
+  right: 16px;
+  bottom: 90px;
+  z-index: 10000;
+  width: 240px;
+  padding: 12px;
+  background: #fff;
+  color: #1c1d1f;
+  border: 1px solid #d1d7dc;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  font-size: 13px;
+}
+
+#udemy-exam-exporter p { margin: 6px 0; }
+
+#udemy-exam-exporter button {
+  margin: 4px 4px 0 0;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: #5624d0;
+  color: #fff;
+  cursor: pointer;
+}
+
+#udemy-exam-exporter button[hidden] { display: none; }
